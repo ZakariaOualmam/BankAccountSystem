@@ -33,15 +33,69 @@ class BankAccount(
 
 
 fun main(){
-    val C1 = BankAccount(362, "Omar", 0.0)
-    val C2 = BankAccount(542, "Salma", 500.0)
-    println("Account Omar")
-    C1.displayBalance()
-    C1.deposit(30.0)
-    C1.displayBalance()
-    C1.withdraw(100.0)
+    val listAccounts = mutableListOf<BankAccount>()
+    while (true){
+        println("\n===== BANK MENU =====")
+        println("1. Create Account")
+        println("2. Deposit")
+        println("3. Withdraw")
+        println("4. Show Account")
+        println("5. Exit")
+        print("Choose an option: ")
+        when (readLine()?.toIntOrNull()) {
+            1 -> {
+                println("Enter account number: ")
+                val accountNumber = readLine()!!.toInt()
 
-    println("Account Salma")
-    C2.withdraw(400.0)
-    C2.displayBalance()
+                println("Enter owner Name: ")
+                val ownerName = readLine()!!
+
+                println("Enter initial balance: ")
+                val balance = readLine()!!.toDouble()
+
+                listAccounts.add(BankAccount(accountNumber , ownerName, balance))
+                println("Account created successfully")
+            }
+            2-> {
+                println("Enter account number: ")
+                val number = readLine()?.toIntOrNull()
+                val accountNumber = listAccounts.find {it.accountNumber == number}
+                if (accountNumber != null){
+                    println ("Enter deposit amount: ")
+                    val amount = readLine()!!.toDouble()
+                    accountNumber.deposit(amount)
+                }else{
+                    println("Account not found")
+                }
+            }
+
+            3-> {
+                println("Enter account number")
+                val number = readLine()?.toIntOrNull()
+                val accountNumber = listAccounts.find {it.accountNumber == number}
+                if (accountNumber != null){
+                    println ("Enter amount to withdraw: ")
+                    val amount = readLine()!!.toDouble()
+                    accountNumber.withdraw(amount)
+                }else{
+                    println("Account not found")
+                }
+            }
+            4->{
+                println("Enter account number")
+                val number = readLine()?.toIntOrNull()
+                val accountNumber = listAccounts.find {it.accountNumber == number}
+                if (accountNumber != null){
+                    accountNumber.displayBalance()
+                }else{
+                    println("Account not found")
+                }
+            }
+            5->{
+                println("Goodbye!")
+                break
+            }
+            else -> println("Invalid choice")
+        }
+    }
 }
